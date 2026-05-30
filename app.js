@@ -25,15 +25,12 @@ function render() {
     }
     var remaining = budget - total;
 
-    // Summary bar update karo
     document.getElementById('totalBudgetDisplay').innerHTML = budget;
     document.getElementById('totalExpensesDisplay').innerHTML = total;
     document.getElementById('balanceDisplay').innerHTML = remaining;
 
-    // Count badge update karo
     document.getElementById('countBadge').innerHTML = expenses.length + ' items';
 
-    // Expense list update karo
     var expenseList = document.getElementById('expenseList');
 
     if (expenses.length === 0) {
@@ -63,10 +60,9 @@ function setBudget() {
         budgetAlert.innerHTML = 'Please enter a valid positive number for the budget.';
         budgetAlert.className = 'alert alert-error';
         budgetAlert.style.display = 'block';
-        return; // yahan se bahar niklo, budget mat set karo
+        return;
     }
 
-    // ✅ FIX: budget = budgetValue (pehle ulta tha)
     budget = budgetValue;
     saveToStorage();
 
@@ -74,7 +70,7 @@ function setBudget() {
     budgetAlert.className = 'alert alert-success';
     budgetAlert.style.display = 'block';
 
-    budgetInput.value = ''; // input clear karo
+    budgetInput.value = '';
     render();
 }
 
@@ -89,10 +85,9 @@ function addExpense() {
         expenseAlert.innerHTML = 'Please enter a valid title and a positive number for the cost.';
         expenseAlert.className = 'alert alert-error';
         expenseAlert.style.display = 'block';
-        return; // yahan se bahar niklo
+        return;
     }
 
-    // ✅ FIX: expense array mein push karo
     expenses.push({ title: titleValue, cost: costValue });
     saveToStorage();
 
@@ -100,27 +95,24 @@ function addExpense() {
     expenseAlert.className = 'alert alert-success';
     expenseAlert.style.display = 'block';
 
-    // inputs clear karo
     titleInput.value = '';
     costInput.value = '';
 
     render();
 }
 
-// ✅ NEW: Delete function
-function deleteExpense(index) {
-    expenses.splice(index, 1);
+function deleteExpense(a) {
+    expenses.splice(a, 1);
     saveToStorage();
     render();
 }
 
-// ✅ NEW: Edit functions
 var editIndex = null;
 
-function openEdit(index) {
-    editIndex = index;
-    document.getElementById('editTitle').value = expenses[index].title;
-    document.getElementById('editCost').value = expenses[index].cost;
+function openEdit(ine) {
+    editIndex = ine;
+    document.getElementById('editTitle').value = expenses[ine].title;
+    document.getElementById('editCost').value = expenses[ine].cost;
     document.getElementById('editModal').classList.add('open');
 }
 
@@ -132,7 +124,7 @@ function saveEdit() {
 
     expenses[editIndex].title = newTitle;
     expenses[editIndex].cost = newCost;
-    
+
     saveToStorage();
     closeModal();
     render();
@@ -143,7 +135,6 @@ function closeModal() {
     editIndex = null;
 }
 
-// Cancel button aur overlay click pe modal band karo
 document.getElementById('cancelEditBtn').onclick = closeModal;
 document.getElementById('editModal').onclick = function(e) {
     if (e.target === this) closeModal();

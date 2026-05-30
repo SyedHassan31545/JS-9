@@ -33,7 +33,6 @@
       gap: 20px;
     }
 
-    /* ── Two-column cards ── */
     .cards-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -59,7 +58,6 @@
       gap: 8px;
     }
 
-    /* ── Inputs ── */
     .input-field {
       width: 100%;
       padding: 10px 14px;
@@ -74,7 +72,6 @@
 
     .input-field::placeholder { color: var(--muted); }
 
-    /* ── Buttons ── */
     .btn {
       font-family: 'DM Sans', sans-serif;
       font-size: 0.88rem;
@@ -105,7 +102,6 @@
       border-radius: 7px;
     }
 
-    /* ── Summary bar ── */
     .summary {
       background: var(--accent);
       border-radius: var(--radius);
@@ -136,9 +132,6 @@
       font-weight: 500;
     }
 
-    /* id="totalBudgetDisplay", id="totalExpensesDisplay", id="balanceDisplay" */
-
-    /* ── Expense list card ── */
     .list-card {
       background: var(--card);
       border-radius: var(--radius);
@@ -168,7 +161,6 @@
       border-radius: 20px;
     }
 
-    /* ── Single expense row ── */
     .expense-item {
       display: flex;
       align-items: center;
@@ -200,7 +192,6 @@
       gap: 4px;
     }
 
-    /* ── Empty state ── */
     .empty-state {
       text-align: center;
       color: var(--muted);
@@ -215,7 +206,6 @@
       margin-bottom: 8px;
     }
 
-    /* ── Alert / feedback strip ── */
     .alert {
       font-size: 0.82rem;
       padding: 8px 14px;
@@ -225,9 +215,8 @@
     .alert-error   { background: #fee2e2; color: #b91c1c; }
     .alert-success { background: #dcfce7; color: #15803d; }
 
-    /* ── Edit modal ── */
     .modal-overlay {
-      display: none; /* JS: add class "open" to show */
+      display: none;
       position: fixed; inset: 0;
       background: rgba(0,0,0,0.35);
       backdrop-filter: blur(2px);
@@ -272,7 +261,6 @@
       cursor: pointer;
     }
 
-    /* ── Responsive ── */
     @media (max-width: 540px) {
       .cards-row { grid-template-columns: 1fr; }
       .summary   { padding: 16px 10px; }

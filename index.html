@@ -11,44 +11,32 @@
 <body>
 <div class="app">
 
-  <!-- Top Cards Row -->
   <div class="cards-row">
 
-    <!-- Budget Card -->
     <div class="card">
       <h2 class="card-title">
         Budget
       </h2>
-      <!-- JS target: id="budgetInput" -->
       <input class="input-field" type="number" id="budgetInput" placeholder="Enter Total Amount" min="0"/>
-      <!-- JS target: id="budgetAlert" — add class alert-success / alert-error + text -->
       <div class="alert alert-success" id="budgetAlert" style="display:none;"></div>
-      <!-- JS: onclick="setBudget()" -->
       <button class="btn" id="setBudgetBtn" onclick="setBudget()">Set Budget</button>
     </div>
 
-    <!-- Expenses Card -->
     <div class="card">
       <h2 class="card-title">
         Expense
       </h2>
-      <!-- JS target: id="titleInput" -->
       <input class="input-field" type="text"   id="titleInput" placeholder="Enter Title of Product"/>
-      <!-- JS target: id="costInput" -->
       <input class="input-field" type="number" id="costInput"  placeholder="Enter Cost of Product" min="0"/>
-      <!-- JS target: id="expenseAlert" -->
       <div class="alert alert-error" id="expenseAlert" style="display:none;"></div>
-      <!-- JS: onclick="addExpense()" -->
       <button class="btn" id="addExpenseBtn" onclick="addExpense()">Add Expense</button>
     </div>
 
   </div>
 
-  <!-- Summary Bar -->
   <div class="summary">
     <div class="summary-item">
       <div class="summary-label">Total Budget</div>
-      <!-- JS: update textContent -->
       <div class="summary-value" id="totalBudgetDisplay">0</div>
     </div>
     <div class="summary-item">
@@ -57,57 +45,35 @@
     </div>
     <div class="summary-item">
       <div class="summary-label">Balance</div>
-      <!-- JS: add class "negative" when balance < 0 -->
       <div class="summary-value" id="balanceDisplay">0</div>
     </div>
   </div>
 
-  <!-- Expense List Card -->
   <div class="list-card">
     <div class="list-header">
       <h2 class="list-title">Expense List</h2>
-      <!-- JS: update text e.g. "3 items" -->
       <span class="count-badge" id="countBadge">0 items</span>
     </div>
 
-    <!-- JS: render expense rows here (id="expenseList") -->
     <div id="expenseList">
 
-      <!-- ── EMPTY STATE (show when no expenses) ── -->
       <div class="empty-state">
         <span class="big-icon">📭</span>
         No expenses yet. Add one above!
       </div>
-
-      <!-- ── EXAMPLE EXPENSE ROW (repeat this pattern in JS) ── -->
-      <!--
-      <div class="expense-item">
-        <span class="expense-name">Net Recharge</span>
-        <span class="expense-amount">90</span>
-        <div class="expense-actions">
-          <button class="btn-edit"   onclick="openEdit(0)">✏️</button>
-          <button class="btn-danger" onclick="deleteExpense(0)">🗑️</button>
-        </div>
-      </div>
-      -->
-
     </div>
   </div>
 
-</div><!-- /.app -->
+</div>
 
 
-<!-- Edit Modal (hidden by default; JS adds class "open" to show) -->
 <div class="modal-overlay" id="editModal">
   <div class="modal">
     <h3 class="modal-title">✏️ Edit Expense</h3>
-    <!-- JS targets: id="editTitle", id="editCost" -->
     <input class="input-field" type="text"   id="editTitle" placeholder="Title"/>
     <input class="input-field" type="number" id="editCost"  placeholder="Cost" min="0"/>
     <div class="modal-actions">
-      <!-- JS: onclick="saveEdit()" -->
       <button class="btn"        id="saveEditBtn" onclick="saveEdit()">Save</button>
-      <!-- JS: onclick="closeModal()" -->
       <button class="btn-cancel" id="cancelEditBtn">Cancel</button>
     </div>
   </div>
